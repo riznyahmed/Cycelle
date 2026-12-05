@@ -1,8 +1,8 @@
-/* Cycelle service worker. Build 55f1bc9b53
+/* Cycelle service worker. Build 97d6174e42
    - the app page: network first (so updates arrive), the saved copy when there is no internet
    - fonts: saved after first use
    - everything else (the online database, sign-in) is never touched or stored here */
-const VER = 'cycelle-55f1bc9b53';
+const VER = 'cycelle-97d6174e42';
 const FONTS = 'cycelle-fonts';
 const SHELL = ["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","favicon-64.png","logo.svg","logo-white.svg"];
 
