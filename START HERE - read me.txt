@@ -1,0 +1,42 @@
+CYCELLE - HOW TO PUT THIS ON GITHUB (from the computer where you are signed in to GitHub)
+=====================================================================================
+
+What is in this folder
+  index.html               the whole Cycelle app in one file
+  manifest.webmanifest     lets phones install it
+  icon-*.png, apple-touch-icon.png, favicon-64.png, logo*.svg    the app pictures
+  sw.js.txt                the offline helper, saved as text (email does not allow .js files)
+
+STEP 1. Unzip this folder on the computer.
+
+STEP 2. Make an empty repository on github.com
+  Sign in. Tap/click "+" then "New repository". Name: cycelle. Choose Public.
+  Leave README, .gitignore and licence UNTICKED. Click "Create repository".
+
+STEP 3. Upload the pictures and pages
+  On the new empty repository page click "uploading an existing file".
+  Drag in EVERYTHING from this folder EXCEPT sw.js.txt.
+  (index.html, manifest.webmanifest, the .png files and the .svg files)
+  Click "Commit changes".
+
+STEP 4. Create the offline helper (copy and paste)
+  Open sw.js.txt in Notepad, press Ctrl+A then Ctrl+C to copy everything.
+  On GitHub click "Add file" then "Create new file".
+  In the name box type exactly:  sw.js
+  Click in the big box and press Ctrl+V to paste.
+  Click "Commit changes" then "Commit changes" again.
+
+STEP 5. Turn on the website
+  Repository "Settings" > "Pages".
+  Under "Build and deployment" choose: Deploy from a branch.
+  Branch: main   Folder: / (root)   then Save.
+  Wait one to two minutes. Your address will be shown at the top:
+  https://YOUR-GITHUB-NAME.github.io/cycelle/
+
+STEP 6. Tell Supabase the address
+  supabase.com > your cycelle project > Authentication > URL Configuration.
+  Set Site URL to the address above (with the last slash). Save.
+
+Finished. Open the address on your phone. Then:
+  iPhone: Safari > Share > Add to Home Screen.
+  Android: Chrome menu > Install app.
