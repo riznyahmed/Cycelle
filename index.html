@@ -488,6 +488,11 @@ html.l-si .sheet .grp,html.l-ta .sheet .grp{text-transform:none;letter-spacing:0
 @keyframes lnOut{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#launch{display:none}}
 
+/* ===== "new version ready" bar ===== */
+#updbar{position:fixed;left:12px;right:12px;bottom:calc(90px + var(--safe-b));z-index:60;max-width:440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--plum);color:#fff;border-radius:16px;padding:10px 12px 10px 16px;box-shadow:0 10px 30px rgba(36,27,47,.28);font-size:.9rem;font-weight:600}
+#updbar .btn{background:#fff;color:var(--plum);flex:none}
+@media(min-width:1024px){#updbar{bottom:20px}}
+
 </style>
 </head>
 <body>
@@ -3448,6 +3453,18 @@ var deferredInstall=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(currentView()==='settings')render(true)});
 window.addEventListener('appinstalled',()=>{deferredInstall=null;toast('Cycelle is installed 🎉');if(currentView()==='settings')render(true)});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+/* new version check: an installed app can stay open in the background and keep showing an old page.
+   When the app is opened again (and every 30 minutes) look at the page on the server; if it changed, offer an Update button. */
+(function(){
+  if(!/^https?:$/.test(location.protocol))return;
+  var base=null,shown=false;
+  function sig(){return fetch(new URL('index.html',location.href).href,{method:'HEAD',cache:'no-store'}).then(function(r){return r.ok?(r.headers.get('etag')||'')+'|'+(r.headers.get('content-length')||''):null}).catch(function(){return null})}
+  function showUpdate(){var d=document.createElement('div');d.id='updbar';d.setAttribute('role','status');d.innerHTML='<span>A new version of Cycelle is ready.</span><button type="button" class="btn sm">Update</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}
+  function check(){sig().then(function(s){if(!s)return;if(base===null){base=s;return}if(s!==base&&!shown){shown=true;showUpdate()}})}
+  window.addEventListener('load',function(){setTimeout(check,2500)});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
+  setInterval(function(){if(!document.hidden)check()},30*60*1000);
+})();
 (function(){var l=document.getElementById('launch');if(!l)return;var rm=function(){if(l.parentNode)l.parentNode.removeChild(l)};l.addEventListener('animationend',function(e){if(e.target===l&&e.animationName==='lnOut')rm()});setTimeout(rm,4000)})();
 boot(); renderFooter(); render(); checkReminders(); setInterval(checkReminders,30000);
 
